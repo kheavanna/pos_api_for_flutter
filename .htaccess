@@ -1,7 +1,5 @@
 <IfModule mod_rewrite.c>
-    RewriteEngine On   
-    # បញ្ជាក់ទីតាំង Folder របស់ Project
+    RewriteEngine On
     RewriteBase /laravel/POS/
-    # បញ្ជូនទៅកាន់ public/index.php
     RewriteRule ^(.*)$ public/$1 [L]
 </IfModule>

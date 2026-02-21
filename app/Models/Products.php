@@ -6,16 +6,22 @@ use Illuminate\Database\Eloquent\Model;
 
 class Products extends Model
 {
-    protected $table = 'products'; // Ensure this matches your table name
-    protected $fillable = ['name', 'desc', 'price', 'qty', 'category_id', 'unit_id', 'active', 'image'];
-
-    // Define the relationship with Category
+    protected $table = 'products';
+    protected $fillable = [
+        'name',
+        'desc',
+        'cost',
+        'price',
+        'qty',
+        'category_id',
+        'unit_id',
+        'active',
+        'image'
+    ];
     public function category()
     {
         return $this->belongsTo(Category::class, 'category_id');
     }
-
-    // Define the relationship with Unit
     public function unit()
     {
         return $this->belongsTo(Unit::class, 'unit_id');
@@ -29,9 +35,3 @@ class Products extends Model
         return $this->hasMany(Purchase::class);
     }
 }
-    // Define the relationship with ProductImage (one-to-many)
-//     public function images()
-//     {
-//         return $this->hasMany(ProductImage::class, 'product_id');
-//     }
-// }

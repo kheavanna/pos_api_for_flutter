@@ -1,61 +1,55 @@
 <?php
+
 namespace App\Http\Controllers;
-use App\Models\Category;
+
+use App\Services\CategoryService;
+use App\Interfaces\CategoryRepositoryInterface;
+use App\Http\Requests\StoreCategoryRequest;
+use App\Http\Requests\UpdateCategoryRequest;
 use Illuminate\Http\Request;
+
 class CategoryController extends Controller
 {
-    public function index()
+    private $categoryService;
+    private $categoryRepo;
+    public function __construct(
+        CategoryService $categoryService,
+        CategoryRepositoryInterface $categoryRepo
+    ) {
+        $this->categoryService = $categoryService;
+        $this->categoryRepo = $categoryRepo;
+    }
+    public function index(Request $request)
     {
-        $categorys = Category::paginate(6);
-        return view('category.index', compact('categorys'));
+        $categories = $this->categoryService->getCategoryList($request->search, 15);
+        return view('category.index', compact('categories'));
     }
     public function create()
     {
         return view('category.create');
     }
-    public function store(Request $request)
+    public function store(StoreCategoryRequest $request)
     {
-        $request->validate([
-            'code'      => 'required|string|max:255',
-            'name'      => 'nullable|string',
-            'active'    => 'boolean',
-        ]);
-        category::create($request->all());
-        return redirect()->route('category.index')->with('success', 'ប្រភេទបានបង្កើតដោយជោគជ័យ !.');
+        $this->categoryService->storeCategory($request->validated());
+        return redirect()->route('category.index')->with('success', 'ប្រភេទផលិតផលត្រូវបានបង្កើត!');
     }
     public function edit($id)
     {
-        $category = Category::findOrFail($id);
+        $category = $this->categoryRepo->findById($id);
         return view('category.edit', compact('category'));
     }
-
-   public function update($request, $id)
+    public function update(UpdateCategoryRequest $request, $id)
     {
-        $request->validate([
-            'code'          => 'required|string|max:100',
-            'name'          => 'required|string|max:255',
-            'active'        => 'boolean',
-        ], [
-            'code.required' => 'The category code is required.',
-            'code.max'      => 'The category code cannot exceed 100 characters.',
-            'name.required' => 'The category name is required.',
-            'name.max'      => 'The category name cannot exceed 255 characters.',
-        ]);
-
-        $category = Category::findOrFail($id);
-        $category->update([
-            'code'          => $request->code,
-            'name'          => $request->name,
-            'active'        => $request->active ?? false,
-        ]);
-
-        return redirect()->route('category.index')->with('success', "ប្រភេទ '{$request->name}' បានកែបសម្រេចដោយជោគជ័យ !.");
+        $this->categoryService->updateCategory($id, $request->validated());
+        return redirect()->route('category.index')->with('success', 'ប្រភេទផលិតផលត្រូវបានកែប្រែ!');
     }
+
     public function destroy($id)
     {
-        $categorys = category::findOrFail($id);
-        $categorys->delete();
-        return redirect()->route('category.index')->with('success', 'ប្រភេទបានលុបដោយជោគជ័យ !.');
+        $this->categoryService->deleteCategory($id);
+        if (request()->ajax()) {
+            return response()->json(['status' => 200, 'success' => 'Deleted successfully']);
+        }
+        return redirect()->route('category.index')->with('success', 'លុបបានជោគជ័យ!');
     }
-
 }

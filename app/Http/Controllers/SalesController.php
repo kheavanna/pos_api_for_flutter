@@ -2,15 +2,28 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Sale;
 use App\Models\Customer;
 use App\Models\Products; // Changed to Products
+use App\Services\CategoryService;
+use App\Services\ProductService;
+use App\Models\Sale;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 class SalesController extends Controller
 {
+    private $categoryService;
+    private $productService;
+
+    public function __construct(
+        CategoryService $categoryService,
+        ProductService $productService
+    ) {
+
+        $this->categoryService  = $categoryService;
+        $this->productService   = $productService;
+    }
     public function index(Request $request)
     {
         $query = Sale::with(['product', 'customer']);
@@ -18,44 +31,32 @@ class SalesController extends Controller
         if ($search = $request->query('search')) {
             $query->where(function ($q) use ($search) {
                 $q->where('id', 'like', "%{$search}%")
-                  ->orWhere('sale_date', 'like', "%{$search}%")
-                  ->orWhere('quantity', 'like', "%{$search}%")
-                  ->orWhere('total_amount', 'like', "%{$search}%")
-                  ->orWhereHas('product', function ($q) use ($search) {
-                      $q->where('name', 'like', "%{$search}%");
-                  })
-                  ->orWhereHas('customer', function ($q) use ($search) {
-                      $q->where('first_name', 'like', "%{$search}%")
-                        ->orWhere('last_name', 'like', "%{$search}%")
-                        ->orWhere('email', 'like', "%{$search}%");
-                  });
+                    ->orWhere('sale_date', 'like', "%{$search}%")
+                    ->orWhere('quantity', 'like', "%{$search}%")
+                    ->orWhere('total_amount', 'like', "%{$search}%")
+                    ->orWhereHas('product', function ($q) use ($search) {
+                        $q->where('name', 'like', "%{$search}%");
+                    })
+                    ->orWhereHas('customer', function ($q) use ($search) {
+                        $q->where('first_name', 'like', "%{$search}%")
+                            ->orWhere('last_name', 'like', "%{$search}%")
+                            ->orWhere('email', 'like', "%{$search}%");
+                    });
             });
         }
 
         $sales = $query->paginate(10); // Paginate with 10 items per page
 
-        // Map the paginated results
-        $sales->getCollection()->transform(function ($sale) {
-            return [
-                'sale_id'       => $sale->id,
-                'sale_date'     => $sale->sale_date->format('Y-m-d H:i:s'),
-                'quantity'      => $sale->quantity,
-                'total_amount'  => $sale->total_amount,
-                // $purchase->product_name = optional($purchase->product)->name ?? 'N/A';
-                'product_name'  => optional($sale->product)->name ?? 'N/A',
-                'customer_name' => $sale->customer->first_name . ' ' . $sale->customer->last_name,
-                'email'         => $sale->customer->email,
-            ];
-        });
 
-        return view('sales.index', compact('sales'));
+
     }
 
     public function create()
     {
-        $products = Products::where('active', true)->where('qty', '>', 0)->get(); // Removed with('images')
-        $customers = Customer::where('is_active', true)->get();
-        return view('pos.index', compact('customers', 'products'));
+        $categories = $this->categoryService->getAllCategories();
+        $products   = Products::where('active', true)->where('qty', '>', 0)->get();
+        $customers  = Customer::where('is_active', true)->get();
+        return view('pos.index', compact('customers', 'products', 'categories'));
     }
 
     public function store(Request $request)

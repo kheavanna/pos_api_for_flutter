@@ -15,7 +15,25 @@ class AuthServiceProvider extends ServiceProvider
     protected $policies = [
         // 'App\Models\Model' => 'App\Policies\ModelPolicy',
     ];
-
+    public function register()
+    {
+        $this->app->bind(
+            \App\Interfaces\UnitRepositoryInterface::class,
+            \App\Repositories\UnitRepository::class
+        );
+        $this->app->bind(
+            \App\Interfaces\CategoryRepositoryInterface::class,
+            \App\Repositories\CategoryRepository::class
+        );
+        $this->app->bind(
+            \App\Interfaces\ProductRepositoryInterface::class,
+            \App\Repositories\ProductRepository::class
+        );
+        $this->app->bind(
+            \App\Interfaces\UnitRepositoryInterface::class,
+            \App\Repositories\UnitRepository::class
+        );
+    }
     /**
      * Register any authentication / authorization services.
      *

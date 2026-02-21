@@ -14,10 +14,10 @@ class CustomerController extends Controller
         if ($request->has('search')) {
             $search = $request->input('search');
             $query->where('first_name', 'like', "%$search%")
-                  ->orWhere('last_name', 'like', "%$search%")
-                  ->orWhere('email',     'like', "%$search%")
-                  ->orWhere('phone',     'like', "%$search%")
-                  ->orWhere('address',   'like', "%$search%");
+                ->orWhere('last_name', 'like', "%$search%")
+                ->orWhere('email',     'like', "%$search%")
+                ->orWhere('phone',     'like', "%$search%")
+                ->orWhere('address',   'like', "%$search%");
         }
         $customers = $query->get();
         return view('customer.index', compact('customers'));
@@ -42,14 +42,14 @@ class CustomerController extends Controller
         return view('customer.show', compact('customer'));
     }
 
-   public function edit($id)
+    public function edit($id)
     {
-         $customer = Customer::findOrFail($id);
+        $customer = Customer::findOrFail($id);
         //  dd($customer);
         return view('customer.edit', compact('customer'));
     }
 
-     public function update(Request $request, $id)
+    public function update(Request $request, $id)
     {
         $request->validate([
             'first_name'   => 'required|string|max:255',
@@ -58,7 +58,7 @@ class CustomerController extends Controller
         ]);
         $customer = Customer::findOrFail($id);
         $customer->update($request->all());
-       return redirect()->route('customer.index')->with('success', 'អតិថិជនបានកែបសម្រេចដោយជោគជ័យ !.');
+        return redirect()->route('customer.index')->with('success', 'អតិថិជនបានកែបសម្រេចដោយជោគជ័យ !.');
     }
 
     public function destroy($id)
@@ -68,4 +68,3 @@ class CustomerController extends Controller
         return redirect()->route('customer.index')->with('success', 'អតិថិជនបានលុបដោយជោគជ័យ !.');
     }
 }
-
