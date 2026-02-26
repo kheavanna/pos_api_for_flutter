@@ -36,7 +36,7 @@
         }
 
         .search-bar:focus {
-            border-color: #3182ce;
+            border-color: #15646f;
             background-color: #fff;
             box-shadow: 0 0 0 4px rgba(66, 153, 225, 0.15);
         }
@@ -69,7 +69,7 @@
         }
 
         .tab-nav-btn:hover {
-            background: #3182ce;
+            background: #15646f;
             color: #fff;
         }
 
@@ -119,7 +119,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background-color: #0559c8;
+            background-color: #15646f;
             color: white;
             padding: 10px 20px;
             position: sticky;
@@ -380,7 +380,7 @@
             font-weight: 500;
             position: sticky;
             top: 0;
-            background-color: #1d6ef0;
+            background-color: #15646f;
             color: white;
             z-index: 10;
         }

@@ -5,19 +5,22 @@
 @section('reports-show', 'show')
 @section('reports', 'active')
 @section('content')
-<div class="card-header">
-    <h3 class="card-title">របាយការណ៍ការទិញចូល</h3>
-</div><br>
+    <div class="card-header">
+        <h3 class="card-title">របាយការណ៍ការទិញចូល</h3>
+    </div><br>
     @if (session('success'))
-        <div class="alert alert-dismissible fade show" role="alert" style="width: 97%; margin-left: 20px; height: 70px; background-color: rgb(70, 184, 70); color: white;">
+        <div class="alert alert-dismissible fade show" role="alert"
+            style="width: 97%; margin-left: 20px; height: 70px; background-color: rgb(70, 184, 70); color: white;">
             {{ session('success') }}
             <button style="color: white;" type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     @endif
     @if (session('error') || isset($error))
-        <div class="alert alert-dismissible fade show" role="alert" style="width: 97%; margin-left: 20px; height: 70px; background-color: rgb(255, 99, 71); color: white;">
+        <div class="alert alert-dismissible fade show" role="alert"
+            style="width: 97%; margin-left: 20px; height: 70px; background-color: rgb(255, 99, 71); color: white;">
             {{ session('error') ?? $error }}
-            <button style="color: white;" type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            <button style="color: white;" type="button" class="btn-close" data-bs-dismiss="alert"
+                aria-label="Close"></button>
         </div>
     @endif
     <div class="card" style="width: 97%; margin-left: 20px;">
@@ -27,7 +30,8 @@
                     <div class="col-md-3">
                         <div class="form-group mb-4">
                             <label for="start_date">{{ __('Start Date') }}</label>
-                            <input type="" name="start_date" id="start_date date" class="form-control datetimepicker">
+                            <input type="" name="start_date" id="start_date date"
+                                class="form-control datetimepicker">
                         </div>
                     </div>
                     <div class="col-md-3">
@@ -39,10 +43,13 @@
                     <div class="col-md-3">
                         <div class="form-group mb-4">
                             <label for="supplier_id">{{ __('Supplier') }}</label>
-                            <select name="supplier_id" id="supplier_id" class="form-control @error('supplier_id') is-invalid @enderror">
+                            <select name="supplier_id" id="supplier_id"
+                                class="form-control @error('supplier_id') is-invalid @enderror">
                                 <option value="">{{ __('All Suppliers') }}</option>
                                 @foreach ($suppliers as $supplier)
-                                    <option value="{{ $supplier->id }}" {{ request('supplier_id') == $supplier->id ? 'selected' : '' }}>{{ $supplier->name }}</option>
+                                    <option value="{{ $supplier->id }}"
+                                        {{ request('supplier_id') == $supplier->id ? 'selected' : '' }}>
+                                        {{ $supplier->name }}</option>
                                 @endforeach
                             </select>
                             @error('supplier_id')
@@ -53,10 +60,13 @@
                     <div class="col-md-3">
                         <div class="form-group mb-4">
                             <label for="category_id">{{ __('Category') }}</label>
-                            <select name="category_id" id="category_id" class="form-control @error('category_id') is-invalid @enderror">
+                            <select name="category_id" id="category_id"
+                                class="form-control @error('category_id') is-invalid @enderror">
                                 <option value="">{{ __('All Categories') }}</option>
                                 @foreach ($categories as $category)
-                                    <option value="{{ $category->id }}" {{ request('category_id') == $category->id ? 'selected' : '' }}>{{ $category->name }}</option>
+                                    <option value="{{ $category->id }}"
+                                        {{ request('category_id') == $category->id ? 'selected' : '' }}>
+                                        {{ $category->name }}</option>
                                 @endforeach
                             </select>
                             @error('category_id')
@@ -67,10 +77,13 @@
                     <div class="col-md-3">
                         <div class="form-group mb-4">
                             <label for="product_id">{{ __('Product') }}</label>
-                            <select name="product_id" id="product_id" class="form-control @error('product_id') is-invalid @enderror">
+                            <select name="product_id" id="product_id"
+                                class="form-control @error('product_id') is-invalid @enderror">
                                 <option value="">{{ __('All Products') }}</option>
                                 @foreach ($products as $product)
-                                    <option value="{{ $product->id }}" {{ request('product_id') == $product->id ? 'selected' : '' }}>{{ $product->name }}</option>
+                                    <option value="{{ $product->id }}"
+                                        {{ request('product_id') == $product->id ? 'selected' : '' }}>{{ $product->name }}
+                                    </option>
                                 @endforeach
                             </select>
                             @error('product_id')
@@ -78,15 +91,16 @@
                             @enderror
                         </div>
                     </div>
-                   <!--  <div class="col-md-3">
-                        <div class="form-group mb-4">
-                            <label for="search">{{ __('Search') }}</label>
-                            <input type="text" name="search" id="search" class="form-control" value="{{ request('search') }}" placeholder="Search by ID, date, product, supplier...">
-                        </div>
-                    </div> -->
+                    <!--  <div class="col-md-3">
+                                    <div class="form-group mb-4">
+                                        <label for="search">{{ __('Search') }}</label>
+                                        <input type="text" name="search" id="search" class="form-control" value="{{ request('search') }}" placeholder="Search by ID, date, product, supplier...">
+                                    </div>
+                                </div> -->
                 </div>
                 <button type="submit" class="btn btn-primary">{{ __('Generate Report') }}</button>
-                <button type="button" class="btn btn-danger btn-sm me-5" onclick="window.location.href='{{ route('reports.purchase') }}'" title="សម្អាត">
+                <button type="button" class="btn btn-danger btn-sm me-5"
+                    onclick="window.location.href='{{ route('reports.purchase') }}'" title="សម្អាត">
                     <i class="bi bi-arrow-clockwise"></i>
                 </button>
             </form>
@@ -95,19 +109,19 @@
                 <table class="table table-bordered">
                     <thead>
                         <tr>
-                            <th style="background-color: #3561a4 !important; color: white;">{{ __('No') }}</th>
-                            <th style="background-color: #3561a4 !important; color: white;">{{ __('Date') }}</th>
-                            <th style="background-color: #3561a4 !important; color: white;">{{ __('Supplier') }}</th>
-                            <th style="background-color: #3561a4 !important; color: white;">{{ __('Product') }}</th>
-                            <th style="background-color: #3561a4 !important; color: white;">{{ __('Quantity') }}</th>
-                            <th style="background-color: #3561a4 !important; color: white;">{{ __('Unit Price') }}</th>
-                            <th style="background-color: #3561a4 !important; color: white;">{{ __('Total Amount') }}</th>
+                            <th style="background-color: #15646f !important; color: white;">{{ __('No') }}</th>
+                            <th style="background-color: #15646f !important; color: white;">{{ __('Date') }}</th>
+                            <th style="background-color: #15646f !important; color: white;">{{ __('Supplier') }}</th>
+                            <th style="background-color: #15646f !important; color: white;">{{ __('Product') }}</th>
+                            <th style="background-color: #15646f !important; color: white;">{{ __('Quantity') }}</th>
+                            <th style="background-color: #15646f !important; color: white;">{{ __('Unit Price') }}</th>
+                            <th style="background-color: #15646f !important; color: white;">{{ __('Total Amount') }}</th>
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach ($purchases as $index=> $purchase)
+                        @foreach ($purchases as $index => $purchase)
                             <tr>
-                                <td>{{ $index+1 }}</td>
+                                <td>{{ $index + 1 }}</td>
                                 <td>{{ \Carbon\Carbon::parse($purchase->created_at)->format('Y-m-d H:i:s') }}</td>
                                 <td>{{ $purchase->supplier_name }}</td>
                                 <td>{{ $purchase->product_name }}</td>

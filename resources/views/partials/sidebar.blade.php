@@ -1,23 +1,28 @@
 <style>
     aside.app-sidebar {
-        background-color: #3561a4 !important;
+        background-color: #15646f !important;
     }
+
     .app-sidebar .nav-link {
         color: #ffffff;
         transition: background-color 0.3s, color 0.3s;
     }
+
     .app-sidebar .nav-link:hover,
     .app-sidebar .nav-link:focus {
         color: #ffffff;
         background-color: rgba(255, 255, 255, 0.15);
     }
+
     .app-sidebar .nav-link.active {
         color: #ffffff;
         background-color: rgba(0, 0, 0, 0.2);
     }
+
     .sidebar-menu>.nav-item>.nav-link.active {
         border-left: 3px solid #ffffff;
     }
+
     .app-sidebar .nav-link .form-select {
         background-color: transparent;
         border-color: rgba(255, 255, 255, 0.2);
@@ -26,13 +31,16 @@
         padding: 0.25rem 0.5rem;
         width: auto;
     }
+
     .app-sidebar .nav-link .form-select:focus {
         border-color: #ffffff;
         box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.4);
     }
+
     .nav-arrow {
         transition: transform 0.2s;
     }
+
     .nav-item.menu-open .nav-arrow {
         transform: rotate(90deg);
     }

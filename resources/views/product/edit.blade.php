@@ -48,6 +48,11 @@
                                         @endforeach
                                     </select>
                                 </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">តម្លៃដើម ($)</label>
+                                    <input type="number" step="0.01" name="cost" class="form-control"
+                                        value="{{ $product->cost }}">
+                                </div>
 
                                 <div class="col-md-6">
                                     <label class="form-label fw-bold">តម្លៃលក់ ($)</label>

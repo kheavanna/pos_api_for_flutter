@@ -13,7 +13,7 @@
         <div class="card-body">
             <div class="row mb-4">
                 <div class="col-md-8"></div>
-                <div class="col-md-4">
+                <div class="col-md-12">
                     <div class="input-group">
                         <input type="text" id="search-input" class="form-control border-end-0"
                             placeholder="ស្វែងរកផលិតផល...">
@@ -27,14 +27,19 @@
                 <table class="table table-hover align-middle" id="product-table">
                     <thead class="table-light text-secondary">
                         <tr>
-                            <th class="text-center" style="width: 70px;">{{ __('Image') }}</th>
-                            <th>{{ __('Product Name') }}</th>
-                            <th class="text-center">{{ __('Category') }}</th>
-                            <th class="text-center">{{ __('Unit') }}</th>
-                            <th class="text-end">{{ __('Price') }}</th>
-                            <th class="text-center">{{ __('Qty') }}</th>
-                            <th class="text-center">{{ __('Status') }}</th>
-                            <th class="text-center" style="width: 140px;">{{ __('Action') }}</th>
+                            <th class="text-center" style="width: 70px; background-color: #15646f; color:azure">
+                                {{ __('Image') }}</th>
+                            <th style="background-color: #15646f; color:azure">{{ __('Product Name') }}</th>
+                            <th class="text-center" style="background-color: #15646f; color:azure">{{ __('Category') }}</th>
+                            <th class="text-center" style="background-color: #15646f; color:azure">{{ __('Unit') }}</th>
+                            <th class="text-end" style="background-color: #15646f; color:azure">{{ __('Cost') }}</th>
+                            <th class="text-end" style="background-color: #15646f; color:azure">{{ __('Price') }}</th>
+                            <th class="text-center" style="background-color: #15646f; color:azure">{{ __('Qty') }}</th>
+                            <th class="text-center" style="background-color: #15646f; color:azure">{{ __('desction') }}
+                            </th>
+                            <th class="text-center" style="background-color: #15646f; color:azure">{{ __('Status') }}</th>
+                            <th class="text-center" style="width: 140px; background-color: #15646f; color:azure"">
+                                {{ __('Action') }}</th>
                         </tr>
                     </thead>
                     <tbody class="products_list"></tbody>
@@ -107,12 +112,13 @@
                                 </td>
                                 <td>
                                     <div class="fw-bold">${product.name}</div>
-                                    <small class="text-muted">${product.desc || ''}</small>
                                 </td>
                                 <td class="text-center">${product.category ? product.category.name : '-'}</td>
                                 <td class="text-center">${product.unit ? product.unit.name : '-'}</td>
+                                <td class="text-end fw-bold text-primary">$${parseFloat(product.cost).toFixed(2)}</td>
                                 <td class="text-end fw-bold text-primary">$${parseFloat(product.price).toFixed(2)}</td>
                                 <td class="text-center">${product.qty ?? 0}</td>
+                                <td class="text-center">${product.desc}</td>
                                 <td class="text-center">${statusBadge}</td>
                                 <td class="text-center">
                                     <div class="btn-group">

@@ -15,11 +15,10 @@ return new class extends Migration
     {
         Schema::create('sales', function (Blueprint $table) {
             $table->id();
-            $table->dateTime('sale_date')->default(now()); // Date and time of sale
-            $table->integer('quantity')->unsigned(); // Quantity sold, non-negative
-            $table->decimal('total_amount', 10, 2); // Total amount (e.g., quantity * price)
-            $table->foreignId('product_id')->constrained('products')->cascadeOnDelete(); // Foreign key to products
-            $table->foreignId('customer_id')->constrained('customers')->cascadeOnDelete(); // Foreign key to customers
+            $table->dateTime('sale_date')->default(now());
+            $table->decimal('total_amount', 10, 2)->default(0);
+            $table->foreignId('customer_id')->constrained('customers')->cascadeOnDelete();
+            $table->text('notes')->nullable();
             $table->timestamps();
         });
     }

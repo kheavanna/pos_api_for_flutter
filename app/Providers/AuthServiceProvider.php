@@ -33,6 +33,10 @@ class AuthServiceProvider extends ServiceProvider
             \App\Interfaces\UnitRepositoryInterface::class,
             \App\Repositories\UnitRepository::class
         );
+        $this->app->bind(
+            \App\Interfaces\CustomerRepositoryInterface::class,
+            \App\Repositories\CustomerRepository::class
+        );
     }
     /**
      * Register any authentication / authorization services.

@@ -13,6 +13,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(\App\Interfaces\CategoryRepositoryInterface::class, \App\Repositories\CategoryRepository::class);
         $this->app->bind(\App\Interfaces\UnitRepositoryInterface::class, \App\Repositories\UnitRepository::class);
         $this->app->bind(\App\Interfaces\UserRepositoryInterface::class, \App\Repositories\UserRepository::class);
+        $this->app->bind(\App\Interfaces\CustomerRepositoryInterface::class, \App\Repositories\CustomerRepository::class);
     }
 
     public function boot()

@@ -16,7 +16,7 @@ class StoreProductRequest extends FormRequest
             'name'        => 'required|string|max:255',
             'category_id' => 'required|exists:categories,id',
             'unit_id'     => 'required|exists:unit,id',
-            'cost'       => 'required|numeric|min:0',
+            'cost'        => 'required|numeric|min:0',
             'price'       => 'required|numeric|min:0',
             'qty'         => 'nullable|numeric|min:0',
             'active'      => 'nullable|boolean',

@@ -20,7 +20,7 @@ class CategoryService
     }
     public function getAllCategories()
     {
-        // return $this->repository->all();
+        return $this->repository->all();
     }
     public function storeCategory(array $data)
     {

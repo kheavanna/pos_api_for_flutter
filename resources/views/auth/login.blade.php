@@ -131,7 +131,7 @@
         }
 
         .btn-login {
-            background-color: var(--primary-blue);
+            background-color: #15646f;
             border: none;
             color: white;
             padding: 12px;
@@ -164,8 +164,8 @@
 <body>
 
     <div class="main-card">
-        <div class="left-side">
-            <h1>Hello, Welcome!</h1>
+        <div class="left-side" style="background-color: #15646f">
+            <h1>System Stocks</h1>
             <p>Don't have an account?</p>
             <a href="#" class="btn-register">Register</a>
         </div>

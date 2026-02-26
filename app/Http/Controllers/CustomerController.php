@@ -3,68 +3,48 @@
 namespace App\Http\Controllers;
 
 use App\Models\Customer;
-use Illuminate\Http\Request;
-
+use App\Services\CustomerService;
+use App\Http\Requests\StoreCustomerRequest;
 
 class CustomerController extends Controller
 {
-    public function index(Request $request)
+    private $customerService;
+    public function __construct(
+        CustomerService $customerService,
+    ) {
+        $this->customerService = $customerService;
+    }
+    public function index(StoreCustomerRequest $request)
     {
-        $query = Customer::query();
-        if ($request->has('search')) {
-            $search = $request->input('search');
-            $query->where('first_name', 'like', "%$search%")
-                ->orWhere('last_name', 'like', "%$search%")
-                ->orWhere('email',     'like', "%$search%")
-                ->orWhere('phone',     'like', "%$search%")
-                ->orWhere('address',   'like', "%$search%");
-        }
-        $customers = $query->get();
+        $customers = $this->customerService->getAllCustomer();
         return view('customer.index', compact('customers'));
     }
     public function create()
     {
         return view('customer.create');
     }
-    public function store(Request $request)
+    public function store(StoreCustomerRequest $request)
     {
-        $request->validate([
-            'first_name'   => 'required|string|max:255',
-            'last_name'    => 'required|string|max:255',
-            'email'        => 'required|string|max:255',
-        ]);
-        Customer::create($request->all());
-        return redirect()->route('customer.index')->with('success', 'អតិថិជនបានបង្កើតដោយជោគជ័យ !.');
+        $this->customerService->storeCustomer($request->validated());
+        return redirect()->route('customer.index')->with('success', 'ប្រភេទផលិតផលត្រូវបានបង្កើត!');
     }
-
     public function show(Customer $customer)
     {
         return view('customer.show', compact('customer'));
     }
-
     public function edit($id)
     {
-        $customer = Customer::findOrFail($id);
-        //  dd($customer);
+        $this->customerService->getCustomerById($id);
         return view('customer.edit', compact('customer'));
     }
-
-    public function update(Request $request, $id)
+    public function update(StoreCustomerRequest $request, $id)
     {
-        $request->validate([
-            'first_name'   => 'required|string|max:255',
-            'last_name'    => 'required|string|max:255',
-            'email'        => 'required|string|max:255',
-        ]);
-        $customer = Customer::findOrFail($id);
-        $customer->update($request->all());
+        $this->customerService->updateCustomer($id, $request->validated());
         return redirect()->route('customer.index')->with('success', 'អតិថិជនបានកែបសម្រេចដោយជោគជ័យ !.');
     }
-
     public function destroy($id)
     {
-        $customer = Customer::findOrFail($id);
-        $customer->delete();
+        $this->customerService->deleteCustomer($id);
         return redirect()->route('customer.index')->with('success', 'អតិថិជនបានលុបដោយជោគជ័យ !.');
     }
 }
