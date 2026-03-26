@@ -76,7 +76,7 @@
                                             : asset('imaga/image-no.jpg');
                                 @endphp
                                 <img src="{{ $displayImage }}" id="preview-image" class="img-thumbnail shadow-sm"
-                                    style="width: 200px; height: 200px; object-fit: cover;">
+                                    style="width: 150px; height: 150px; object-fit: cover;">
                             </div>
                             <input type="file" name="image" id="image-input" class="form-control form-control-sm"
                                 accept="image/*">
@@ -119,6 +119,9 @@
                     url: url,
                     type: 'POST',
                     data: formData,
+                    headers: {
+                        'X-CSRF-TOKEN' : $('mete[name="csrf-token"]').attr('content')
+                    },
                     processData: false,
                     contentType: false,
                     beforeSend: function() {
@@ -131,7 +134,17 @@
                     },
                     error: function(xhr) {
                         $('#btnSave').prop('disabled', false).text('រក្សាទុក');
-                        Swal.fire('កំហុស', 'សូមពិនិត្យទិន្នន័យឡើងវិញ', 'error');
+                        if (xhr.status === 422) {
+                            let errors = xhr.responseJSON.errors;
+                            let errorString = Object.values(errors).flat().join("<br>");
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'កំហុសទិន្នន័យ',
+                                html: errorString 
+                            });
+                        } else {
+                            Swal.fire('កំហុស', 'មានបញ្ហាបច្ចេកទេស', 'error');
+                        }
                     }
                 });
             });

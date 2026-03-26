@@ -15,7 +15,7 @@ class UnitService
 
     public function getUnitList($perPage = 10)
     {
-        return $this->repository->getAllPaginated($perPage);
+        return $this->repository->getAll($perPage);
 
     }
     public function getAllUnits()
@@ -29,7 +29,6 @@ class UnitService
             return $this->repository->create($data);
         });
     }
-
     public function handleUpdateUnit($id, array $data)
     {
         return DB::transaction(function () use ($id, $data) {

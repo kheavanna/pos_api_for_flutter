@@ -92,9 +92,9 @@
                             return;
                         }
                         response.data.forEach(product => {
-                            let baseUrl = '/POS/public';
-                            let imagePath = product.image ?
-                                `${baseUrl}/${product.image}` :
+                            let baseUrl = window.APP_URL; 
+                            let imagePath = product.image ? 
+                                `${baseUrl}/${product.image}` : 
                                 `${baseUrl}/imaga/image-no.jpg`;
                             let noImage = `${baseUrl}/imaga/image-no.jpg`;
                             let statusBadge = product.active ?

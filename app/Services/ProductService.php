@@ -5,7 +5,8 @@ namespace App\Services;
 use App\Interfaces\ProductRepositoryInterface;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
-
+use App\Imports\ProductsImport;
+use Maatwebsite\Excel\Facades\Excel;
 class ProductService
 {
     protected $repository;
@@ -25,7 +26,17 @@ class ProductService
             return $this->repository->create($data);
         });
     }
-
+    public function createstoresproduct(array $data, $imageFile = '')
+    {
+        return DB::transaction(function () use ($data, $imageFile){
+            if ($imageFile) {
+                $filename = time() . '_' . $imageFile->getClientOriginalName();
+                $imageFile->move(public_path('uploads/products'), $filename);
+                $data['image'] = 'uploads/products' . $filename;
+            }
+        });
+       return $this->repository->create($data);
+    }
     public function handleUpdateProduct($id, array $data, $imageFile = null)
     {
         return DB::transaction(function () use ($id, $data, $imageFile) {
@@ -53,8 +64,6 @@ class ProductService
         }
         return $this->repository->delete($id);
     }
-
-    // Pass-through methods
     public function getProductList($search, $perPage)
     {
         return $this->repository->getAllPaginated($perPage, $search);
@@ -62,5 +71,9 @@ class ProductService
     public function getProductById($id)
     {
         return $this->repository->findById($id);
+    }
+    public function importProducts($file)
+    {
+        return Excel::import(new ProductsImport, $file);
     }
 }

@@ -74,7 +74,6 @@
                             @endforeach
                         </tbody>
                     </table>
-                    {{ $units->appends(['search' => request('search')])->links('pagination::bootstrap-5') }}
                 </div>
             </div>
         </div>

@@ -71,6 +71,9 @@ Route::middleware('auth')->group(function () {
         Route::post('/upload', [ProductController::class, 'uploadTempImage'])->name('upload');
         Route::post('/cancel', [ProductController::class, 'cancelTempImage'])->name('cancel');
         Route::post('/data', [ProductController::class, 'show'])->name('data');
+        Route::get('/import', [ProductController::class, 'importView'])->name('import.view');
+        Route::post('/import', [ProductController::class, 'import'])->name('import');
+        Route::get('/sample-download', [ProductController::class, 'downloadSample'])->name('sample');
     });
 
     // Customer Management

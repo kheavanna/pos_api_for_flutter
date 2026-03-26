@@ -8,5 +8,8 @@
 
 
 ====================== ALTER fields 22/02/2026/====================
-ALTER TABLE `vanna-pos-app`.`products`
-ADD COLUMN `cost` decimal(10, 2) NULL AFTER `desc`;
+ALTER TABLE products
+MODIFY COLUMN cost DECIMAL(10,2) NULL AFTER `desc`;
+
+
+php artisan db:seed --class=UserSeeder

@@ -11,7 +11,10 @@ class Sale extends Model
     protected $casts = [
         'sale_date' => 'datetime',
     ];
-
+    public function items()
+    {
+        return $this->hasMany(SaleItem::class);
+    }
     public function product()
     {
         return $this->belongsTo(Products::class, 'product_id');

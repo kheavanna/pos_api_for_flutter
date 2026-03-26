@@ -4,16 +4,29 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Schema;
+use App\Interfaces\ProductRepositoryInterface;
+use App\Repositories\ProductRepository;
+use App\Interfaces\SaleRepositoryInterface;
+use App\Repositories\SaleRepository;
+use App\Interfaces\CategoryRepositoryInterface;
+use App\Repositories\CategoryRepository;
+use App\Interfaces\UnitRepositoryInterface;
+use App\Repositories\UnitRepository;
+use App\Interfaces\UserRepositoryInterface;
+use App\Repositories\UserRepository;
+use App\Interfaces\CustomerRepositoryInterface;
+use App\Repositories\CustomerRepository;
 
 class AppServiceProvider extends ServiceProvider
 {
     public function register()
     {
-        $this->app->bind(\App\Interfaces\ProductRepositoryInterface::class, \App\Repositories\ProductRepository::class);
-        $this->app->bind(\App\Interfaces\CategoryRepositoryInterface::class, \App\Repositories\CategoryRepository::class);
-        $this->app->bind(\App\Interfaces\UnitRepositoryInterface::class, \App\Repositories\UnitRepository::class);
-        $this->app->bind(\App\Interfaces\UserRepositoryInterface::class, \App\Repositories\UserRepository::class);
-        $this->app->bind(\App\Interfaces\CustomerRepositoryInterface::class, \App\Repositories\CustomerRepository::class);
+        $this->app->bind(ProductRepositoryInterface::class, ProductRepository::class);
+        $this->app->bind(CategoryRepositoryInterface::class, CategoryRepository::class);
+        $this->app->bind(UnitRepositoryInterface::class, UnitRepository::class);
+        $this->app->bind(UserRepositoryInterface::class, UserRepository::class);
+        $this->app->bind(CustomerRepositoryInterface::class, CustomerRepository::class);
+        $this->app->bind(SaleRepositoryInterface::class, SaleRepository::class);
     }
 
     public function boot()

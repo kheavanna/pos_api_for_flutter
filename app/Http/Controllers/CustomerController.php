@@ -9,9 +9,7 @@ use App\Http\Requests\StoreCustomerRequest;
 class CustomerController extends Controller
 {
     private $customerService;
-    public function __construct(
-        CustomerService $customerService,
-    ) {
+    public function __construct(CustomerService $customerService,) {
         $this->customerService = $customerService;
     }
     public function index(StoreCustomerRequest $request)
@@ -25,7 +23,7 @@ class CustomerController extends Controller
     }
     public function store(StoreCustomerRequest $request)
     {
-        $this->customerService->storeCustomer($request->validated());
+        $this->customerService->storeCustomer();
         return redirect()->route('customer.index')->with('success', 'ប្រភេទផលិតផលត្រូវបានបង្កើត!');
     }
     public function show(Customer $customer)
