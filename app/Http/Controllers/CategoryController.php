@@ -56,5 +56,9 @@ class CategoryController extends Controller
     {
         $this->categoryService->getAllCategories();
         return redirect();
+    }    public function FunctionNamew($value='')
+    {
+        $this->categoryService->getAllCategories();
+        return redirect();
     }
 }
