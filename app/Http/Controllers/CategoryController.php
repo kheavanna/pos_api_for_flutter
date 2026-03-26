@@ -52,4 +52,9 @@ class CategoryController extends Controller
         }
         return redirect()->route('category.index')->with('success', 'លុបបានជោគជ័យ!');
     }
+    public function FunctionName($value='')
+    {
+        $this->categoryService->getAllCategories();
+        return redirect();
+    }
 }
